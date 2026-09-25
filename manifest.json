@@ -1,0 +1,53 @@
+{
+  "manifest_version": "0.3",
+  "name": "scamcheck",
+  "display_name": "ScamCheck",
+  "version": "1.2.0",
+  "description": "Check suspicious messages, links and job offers for scams, right inside Claude.",
+  "long_description": "ScamCheck analyses a message, URL or job offer and returns a verdict (Likely Scam / Suspicious / Likely Safe), a 0-100 risk score, the reasons it was flagged, and what to do next, including recovery steps if you already paid or shared details. Works on the free tier with no signup; an optional API key unlocks higher limits.",
+  "author": {
+    "name": "Smijo",
+    "url": "https://scamcheck.tech"
+  },
+  "homepage": "https://scamcheck.tech",
+  "documentation": "https://github.com/smijo-geek/scamcheck-mcp-server#readme",
+  "support": "https://github.com/smijo-geek/scamcheck-mcp-server/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/smijo-geek/scamcheck-mcp-server"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"],
+      "env": {
+        "SCAMCHECK_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "scan_message",
+      "description": "Scan a suspicious message, URL or text and get a scam verdict, risk score, reasons and next steps."
+    }
+  ],
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "ScamCheck API key (optional)",
+      "description": "Leave blank for the free tier. Get a free key for higher limits at scamcheck.tech/dashboard/developer.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "keywords": ["scam", "phishing", "fraud", "security", "url-checker", "job-scam"],
+  "license": "MIT",
+  "privacy_policies": ["https://scamcheck.tech/privacy"],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}

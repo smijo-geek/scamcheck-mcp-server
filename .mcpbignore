@@ -1,0 +1,7 @@
+src/
+tsconfig.json
+Dockerfile
+smithery.yaml
+server.json
+*.mcpb
+*.log

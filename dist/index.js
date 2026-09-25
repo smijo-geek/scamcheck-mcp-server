@@ -13,15 +13,18 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const index_js_1 = require("@modelcontextprotocol/sdk/server/index.js");
 const stdio_js_1 = require("@modelcontextprotocol/sdk/server/stdio.js");
 const types_js_1 = require("@modelcontextprotocol/sdk/types.js");
-const API_BASE = process.env.SCAMCHECK_API_URL ?? "https://www.scamcheck.tech";
-const API_KEY = process.env.SCAMCHECK_API_KEY ?? "";
+const API_BASE = process.env.SCAMCHECK_API_URL ?? "https://scamcheck.tech";
+// A blank optional key in the Claude Desktop extension can arrive as the raw
+// "${user_config.api_key}" placeholder — treat that as no key.
+const RAW_KEY = (process.env.SCAMCHECK_API_KEY ?? "").trim();
+const API_KEY = RAW_KEY.startsWith("${") ? "" : RAW_KEY;
 // Keyless mode uses the public anonymous endpoint (IP rate-limited). An API
-// key from https://www.scamcheck.tech/dashboard/developer unlocks higher limits.
+// key from https://scamcheck.tech/dashboard/developer unlocks higher limits.
 if (!API_KEY) {
     process.stderr.write("ScamCheck: running in free anonymous mode (rate-limited). " +
-        "Set SCAMCHECK_API_KEY for higher limits — https://www.scamcheck.tech/dashboard/developer\n");
+        "Set SCAMCHECK_API_KEY for higher limits — https://scamcheck.tech/dashboard/developer\n");
 }
-const server = new index_js_1.Server({ name: "scamcheck", version: "1.1.0" }, { capabilities: { tools: {} } });
+const server = new index_js_1.Server({ name: "scamcheck", version: "1.2.0" }, { capabilities: { tools: {} } });
 server.setRequestHandler(types_js_1.ListToolsRequestSchema, async () => ({
     tools: [
         {
@@ -46,6 +49,16 @@ server.setRequestHandler(types_js_1.ListToolsRequestSchema, async () => ({
                     },
                 },
                 required: ["input"],
+            },
+            // Required by the Claude Connectors Directory: a human title plus
+            // safety hints. The tool only looks something up — it never changes
+            // the user's data — but it does call the external ScamCheck API.
+            annotations: {
+                title: "Scan a message for scams",
+                readOnlyHint: true,
+                destructiveHint: false,
+                idempotentHint: true,
+                openWorldHint: true,
             },
         },
     ],
@@ -84,7 +97,7 @@ server.setRequestHandler(types_js_1.CallToolRequestSchema, async (request) => {
             const errData = await response.json().catch(() => ({}));
             if (response.status === 429 && !API_KEY) {
                 throw new Error("Free anonymous rate limit reached. Get a free API key for higher limits: " +
-                    "https://www.scamcheck.tech/dashboard/developer");
+                    "https://scamcheck.tech/dashboard/developer");
             }
             throw new Error(errData.error ?? `API error: ${response.status}`);
         }
