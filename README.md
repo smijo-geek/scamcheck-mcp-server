@@ -73,7 +73,7 @@ Full report: https://scamcheck.tech/result/abc123
 
 ## Install in Claude Desktop (one click)
 
-Download `scamcheck.mcpb` from the [latest release](https://github.com/smijo-geek/scamcheck-mcp-server/releases) and double-click it, or drag it into **Claude Desktop → Settings → Extensions**. The API key field is optional; leave it blank to use the free tier.
+Download [scamcheck.mcpb](https://scamcheck.tech/scamcheck.mcpb) and double-click it, or drag it into **Claude Desktop → Settings → Extensions**. The API key field is optional; leave it blank to use the free tier.
 
 ## Privacy Policy
 
