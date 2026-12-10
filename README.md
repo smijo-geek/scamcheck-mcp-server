@@ -67,9 +67,10 @@ Full report: https://scamcheck.tech/result/abc123
 
 ## Rate limits
 
-- Anonymous (no key): IP rate-limited
-- Free API key: 100 scans/month
-- Pro/Business: Unlimited
+ScamCheck is completely free — there are no paid plans.
+
+- Anonymous (no key): a small per-IP daily limit (enough for casual use)
+- Free API key: **unlimited** scans — grab one at scamcheck.tech/dashboard/developer
 
 ## Install in Claude Desktop (one click)
 
